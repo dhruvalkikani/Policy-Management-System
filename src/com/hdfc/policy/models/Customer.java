@@ -1,3 +1,5 @@
+package com.hdfc.policy.models;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -69,6 +71,6 @@ public class Customer {
 
     @Override
     public String toString() {
-        return "Customer{" + name + ", age=" + age + ", id=" + customerId + "}";
+        return "com.hdfc.policy.models.Customer{" + name + ", age=" + age + ", id=" + customerId + "}";
     }
 }

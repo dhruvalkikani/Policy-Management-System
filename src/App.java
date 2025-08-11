@@ -1,3 +1,7 @@
+import com.hdfc.policy.models.Customer;
+import com.hdfc.policy.models.PolicyFeatures;
+import com.hdfc.policy.services.PolicyService;
+
 public class App {
     public static void main(String[] args) {
         PolicyFeatures.companyInfo();

@@ -1,6 +1,8 @@
+package com.hdfc.policy.models;
+
 public interface PolicyFeatures {
     default void printWelcomeMessage() {
-        System.out.println("Welcome to HDFC Life Policy Management!");
+        System.out.println("Welcome to HDFC Life com.hdfc.policy.models.Policy Management!");
     }
 
     static void companyInfo() {

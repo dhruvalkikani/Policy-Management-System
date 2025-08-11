@@ -1,3 +1,5 @@
+package com.hdfc.policy.models;
+
 import java.util.Objects;
 
 public abstract class Policy {
@@ -41,7 +43,7 @@ public abstract class Policy {
 
     @Override
     public String toString() {
-        return "Policy ID: " + policyId + ", Premium: $" + premiumAmount +
+        return "com.hdfc.policy.models.Policy ID: " + policyId + ", Premium: $" + premiumAmount +
                 ", Term: " + termYears + " years, Maturity: $" + calculateMaturityAmount();
     }
 

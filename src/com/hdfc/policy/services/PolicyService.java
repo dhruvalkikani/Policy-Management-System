@@ -1,3 +1,12 @@
+package com.hdfc.policy.services;
+
+import com.hdfc.policy.exceptions.CustomerNotFoundException;
+import com.hdfc.policy.exceptions.PolicyNotFoundException;
+import com.hdfc.policy.factory.PolicyFactory;
+import com.hdfc.policy.models.Customer;
+import com.hdfc.policy.models.Policy;
+import com.hdfc.policy.repository.Repository;
+
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -24,7 +33,7 @@ public class PolicyService {
 
     public void addPolicyToCustomer(String customerId, String type, String policyId, double premium, int termYears) {
         Customer c = customerRepo.get(customerId);
-        if (c == null) throw new CustomerNotFoundException("Customer not found");
+        if (c == null) throw new CustomerNotFoundException("com.hdfc.policy.models.Customer not found");
         Policy policy = PolicyFactory.createPolicy(type, policyId, premium, termYears);
         c.addPolicy(policy);
     }
@@ -35,14 +44,14 @@ public class PolicyService {
 
     public void removePolicyFromCustomer(String customerId, String policyId) {
         Customer c = customerRepo.get(customerId);
-        if (c == null) throw new CustomerNotFoundException("Customer not found");
-        if (!c.getPolicies().containsKey(policyId)) throw new PolicyNotFoundException("Policy not found");
+        if (c == null) throw new CustomerNotFoundException("com.hdfc.policy.models.Customer not found");
+        if (!c.getPolicies().containsKey(policyId)) throw new PolicyNotFoundException("com.hdfc.policy.models.Policy not found");
         c.removePolicy(policyId);
     }
 
     public double calculateTotalMaturity(String customerId) {
         Customer c = customerRepo.get(customerId);
-        if (c == null) throw new CustomerNotFoundException("Customer not found");
+        if (c == null) throw new CustomerNotFoundException("com.hdfc.policy.models.Customer not found");
         return c.getPolicies().values().stream()
                 .mapToDouble(Policy::calculateMaturityAmount)
                 .sum();
@@ -71,7 +80,7 @@ public class PolicyService {
     // Iterators
     public void iteratePolicies(String customerId) {
         Customer c = customerRepo.get(customerId);
-        if (c == null) throw new CustomerNotFoundException("Customer not found");
+        if (c == null) throw new CustomerNotFoundException("com.hdfc.policy.models.Customer not found");
 
         // keySet
         System.out.println("Using keySet:");

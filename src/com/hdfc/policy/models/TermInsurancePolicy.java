@@ -1,3 +1,5 @@
+package com.hdfc.policy.models;
+
 public class TermInsurancePolicy extends Policy {
 
     public TermInsurancePolicy(String policyId, double premiumAmount, int termYears) {

@@ -1,3 +1,10 @@
+package com.hdfc.policy.factory;
+
+import com.hdfc.policy.models.HealthInsurancePolicy;
+import com.hdfc.policy.models.LifeInsurancePolicy;
+import com.hdfc.policy.models.Policy;
+import com.hdfc.policy.models.TermInsurancePolicy;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
@@ -16,6 +23,6 @@ public class PolicyFactory {
         if (constructor != null) {
             return constructor.apply(new Object[]{ policyId, premium, termYears });
         }
-        throw new IllegalArgumentException("Invalid Policy Type: " + type);
+        throw new IllegalArgumentException("Invalid com.hdfc.policy.models.Policy Type: " + type);
     }
 }
